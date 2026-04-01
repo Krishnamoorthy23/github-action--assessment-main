@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gha-sample-app
+  namespace: gha-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gha-sample-app
+  template:
+    metadata:
+      labels:
+        app: gha-sample-app
+    spec:
+      containers:
+        - name: gha-sample-app
+          image: local/gha-sample-app:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 3
+            periodSeconds: 5

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gha-sample-app
+  namespace: gha-demo
+spec:
+  selector:
+    app: gha-sample-app
+  ports:
+    - port: 80
+      targetPort: 5000
+  type: ClusterIP
